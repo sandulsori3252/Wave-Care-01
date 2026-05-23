@@ -1,0 +1,1074 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>    <script>
+        window.addEventListener('error', function(e) {
+            alert('JS Error: ' + e.message + '\nFile: ' + e.filename + '\nLine: ' + e.lineno);
+        });
+        window.addEventListener('unhandledrejection', function(e) {
+            alert('JS Promise Error: ' + e.reason);
+        });
+    </script>
+<script>
+window.addEventListener('error', function(e) {
+    document.title = 'ERR|' + e.lineno + '|' + e.message;
+});
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-WaveCare (케이웨이브케어) | 깊은 수면, 명상, 그리고 내면의 평온</title>
+    <meta name="description" content="지친 일상 속 나만을 위한 평온의 파도. K-WaveCare에서 맞춤형 명상 가이드, 프리미엄 수면 사운드, 그리고 감정 분석을 통해 마음의 면역력을 키우세요.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Canvas for Ambient Visuals -->
+    <div class="ambient-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" id="logo-link">
+                <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logo-circle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#80b3ff"/>
+                            <stop offset="100%" stop-color="#d980ff"/>
+                        </linearGradient>
+                        <linearGradient id="logo-wave-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#80b3ff"/>
+                            <stop offset="50%" stop-color="#9980ff"/>
+                            <stop offset="100%" stop-color="#b380ff"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Background Circle -->
+                    <circle cx="50" cy="50" r="47" fill="#080d26" opacity="0.3" />
+                    <!-- Circle Border -->
+                    <circle cx="50" cy="50" r="47" fill="none" stroke="url(#logo-circle-grad)" stroke-width="2.5" />
+                    
+                    <!-- Overlapping waves matching the image's structure -->
+                    <path d="M 12 50 Q 25 30 38 48 T 62 48 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="1.8" opacity="0.4" stroke-linecap="round" />
+                    <path d="M 12 50 Q 25 38 38 49 T 62 51 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="2.5" opacity="0.7" stroke-linecap="round" />
+                    <path d="M 12 50 Q 26 22 40 48 T 60 52 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="3" opacity="0.9" stroke-linecap="round" />
+                    <!-- Overlapping waves going down to match the image -->
+                    <path d="M 12 50 Q 28 50 38 52 T 50 18 T 62 82 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="2" opacity="0.8" stroke-linecap="round" />
+                    <path d="M 12 50 Q 28 50 38 52 T 50 25 T 62 75 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="1.5" opacity="0.6" stroke-linecap="round" />
+                    <path d="M 12 50 Q 28 50 38 52 T 50 32 T 62 68 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="1" opacity="0.4" stroke-linecap="round" />
+
+                    <!-- K-WaveCare text in the center -->
+                    <text x="50" y="52" font-family="'Outfit', 'Noto Sans KR', sans-serif" font-weight="900" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#ffffff" stroke="#000000" stroke-width="2.5" paint-order="stroke fill" stroke-linejoin="round" letter-spacing="-0.9">K-WaveCare</text>
+                </svg>
+                <span class="logo-text">K-WaveCare</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-section="home">홈</a>
+                <a href="#" class="nav-item" data-section="dashboard">대시보드</a>
+                <a href="#" class="nav-item" data-section="diagnose">수면 자가 점검</a>
+                <a href="#" class="nav-item" data-section="challenge">7일 챌린지</a>
+                <a href="#" class="nav-item" data-section="breathe">호흡 가이드</a>
+                <a href="#" class="nav-item" data-section="pricing" id="pricing-nav-btn">멤버십</a>
+            </nav>
+            <div class="user-actions">
+                <button class="btn btn-secondary premium-badge-btn" id="premium-status-badge">
+                    <span class="icon">👑</span> <span class="badge-text">Free 체험 중</span>
+                </button>
+                <button class="btn btn-secondary" id="signup-nav-btn">회원가입</button>
+                <button class="btn btn-primary" id="header-cta-btn">대시보드 시작</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <!-- SECTION 1: LANDING PAGE -->
+        <section id="sec-home" class="view-section active">
+            <div class="hero-container">
+                <div class="hero-text-content">
+                    <div class="pill-info">마음 챙김 & 깊은 수면 앱 1위 벤치마크</div>
+                    <h1>하루 10분,<br><span class="gradient-text">나를 깨우는 평온의 파도</span></h1>
+                    <p class="hero-subtitle">
+                        소란스러운 일상 속에서 나를 찾는 시간. K-WaveCare의 과학적인 오디오 테라피, 명상 여정, 그리고 마음 트래킹을 통해 더 깊은 잠과 차분한 마음을 선물하세요.
+                    </p>
+                    <div class="hero-ctas">
+                        <button class="btn btn-primary btn-lg" id="hero-start-btn">지금 시작하기 (무료)</button>
+                        <button class="btn btn-secondary btn-lg" id="hero-pricing-btn">프리미엄 구독 플랜</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-val">96%</span>
+                            <span class="stat-lbl">스트레스 완화 효과</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">100+</span>
+                            <span class="stat-lbl">정밀 오디오 사운드</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">4.9★</span>
+                            <span class="stat-lbl">사용자 만족도 점수</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual-content">
+                    <div class="visual-mockup">
+                        <div class="screen-frame">
+                            <div class="screen-header">
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                            <div class="screen-body">
+                                <div class="mock-card">
+                                    <div class="mock-card-header">
+                                        <div class="mock-avatar"></div>
+                                        <div class="mock-meta">
+                                            <div class="mock-title">오늘의 파도 (Daily Wave)</div>
+                                            <div class="mock-sub">정신 맑게 깨우기 • 10분</div>
+                                        </div>
+                                    </div>
+                                    <div class="mock-wave-container">
+                                        <div class="mock-wave wave-1"></div>
+                                        <div class="mock-wave wave-2"></div>
+                                        <div class="mock-wave wave-3"></div>
+                                    </div>
+                                    <div class="mock-play-btn play-audio-btn" data-title="오늘의 파도: 내면에 뿌리내리기" data-type="meditation" data-src="synthesized-waves">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8 5V19L19 12L8 5Z" fill="white"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="mock-small-cards">
+                                    <div class="m-card">
+                                        <span>🌊 제주 푸른 파도</span>
+                                        <span class="m-badge">Active</span>
+                                    </div>
+                                    <div class="m-card">
+                                        <span>🌙 깊은 수면 스토리</span>
+                                        <span class="m-badge premium">PRO</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid Overview -->
+            <div class="features-section">
+                <div class="section-title-wrap">
+                    <h2>K-WaveCare만의 차별화된 세션</h2>
+                    <p>당신의 심신 상태에 최적화된 맞춤형 정신 웰니스 솔루션을 제공합니다.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🧘‍♂️</div>
+                        <h3>마음 정돈 명상</h3>
+                        <p>바쁜 직장인, 학생들을 위한 감정과 생각 정리 코스. 일상의 평화를 즉각적으로 채워줍니다.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌌</div>
+                        <h3>감성 수면 에세이</h3>
+                        <p>다양한 내레이터가 속삭이듯 들려주는 자연 속 아늑한 이야기. 침대에 눕는 즉시 깊은 수면을 유도합니다.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎛️</div>
+                        <h3>시네마틱 사운드 믹서</h3>
+                        <p>파도, 비, 모닥불 소리를 내 맘대로 조합하는 세상 단 하나뿐인 나만의 자연 음향 믹서 시스템.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>마음 기록 및 트래킹</h3>
+                        <p>매일의 감정을 귀여운 이모지와 함께 기록하고 주간/월간 변동 그래프를 확인하여 내면을 성찰합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DASHBOARD -->
+        <section id="sec-dashboard" class="view-section">
+            <div class="dashboard-header-container">
+                <div class="welcome-user">
+                    <h2>안녕하세요, <span class="user-name-placeholder">여행자</span>님 👋</h2>
+                    <p>오늘 하루는 어떠셨나요? 잠시 호흡하며 내면의 파도를 느껴보세요.</p>
+                </div>
+                <div class="user-stats-bar">
+                    <div class="dash-stat">
+                        <span class="dash-stat-num" id="stat-streak">0</span>
+                        <span class="dash-stat-label">연속 명상일</span>
+                    </div>
+                    <div class="dash-stat">
+                        <span class="dash-stat-num" id="stat-minutes">0</span>
+                        <span class="dash-stat-label">누적 명상(분)</span>
+                    </div>
+                    <div class="dash-stat">
+                        <span class="dash-stat-num" id="stat-sessions">0</span>
+                        <span class="dash-stat-label">완료 세션</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Main Dashboard Column -->
+                <div class="dash-main-col">
+                    <!-- 수면 자가 점검 홍보 배너 (수익화 깔때기) -->
+                    <div class="diagnostic-promo-banner" id="diagnose-promo-widget">
+                        <div class="promo-content">
+                            <span class="promo-tag">3분 무료 점검</span>
+                            <h3>아직 내 수면 유형을 모르시나요?</h3>
+                            <p>수면 상태 자가점검을 통해 내 수면 문제의 원인을 파악하고 맞춤형 7일 루틴 가이드와 차분한 믹서 음원을 추천받아 보세요.</p>
+                        </div>
+                        <button class="btn btn-primary" id="diagnose-promo-btn">지금 점검 시작하기</button>
+                    </div>
+
+                    <!-- Daily Focus Card -->
+                    <div class="daily-hero-card" id="daily-focus-card">
+                        <div class="daily-hero-badge">TODAY'S SELECTION</div>
+                        <h2>오늘의 파도: 내면에 뿌리내리기</h2>
+                        <p>정서적으로 흔들리는 순간, 대지에 단단히 서 있는 나무처럼 마음을 고정하고 차분하게 호흡합니다.</p>
+                        <div class="daily-hero-footer">
+                            <span class="meta-info"> 명상 • 10분 • 무료</span>
+                            <button class="btn btn-light play-audio-btn" data-title="오늘의 파도: 내면에 뿌리내리기" data-type="meditation" data-src="synthesized-waves">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                                </svg>
+                                바로 듣기
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category Tab Navigation -->
+                    <div class="category-tabs">
+                        <button class="tab-btn active" data-tab="meditation">명상 가이드</button>
+                        <button class="tab-btn" data-tab="sleep">수면 스토리</button>
+                        <button class="tab-btn" data-tab="sounds">ASMR<br>사운드 믹서</button>
+                        <button class="tab-btn" data-tab="move">데일리 무브</button>
+                        <button class="tab-btn" data-tab="youtube">비디오 영상관 📺</button>
+                    </div>
+
+                    <!-- Content Cards Grid for Tabs -->
+                    <div class="tab-contents-container">
+                        <!-- MEDITATION TAB -->
+                        <div class="tab-pane active" id="tab-meditation">
+                            <div class="content-cards-grid">
+                                <div class="content-card">
+                                    <div class="card-image med-1">
+                                        <span class="badge duration">7분</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>호흡의 첫걸음</h4>
+                                        <p>처음 명상을 시작하는 분들을 위한 가장 쉬운 기초 호흡 명상 세션.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="호흡의 첫걸음" data-type="meditation" data-src="synthesized-waves">재생하기 →</button>
+                                    </div>
+                                </div>
+                                <div class="content-card">
+                                    <div class="card-image med-2">
+                                        <span class="badge duration">12분</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>불안감을 보내는 시선</h4>
+                                        <p>가슴 속 턱 막히는 불안감이 들 때 감정을 흘려보내는 시각화 명상.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="불안감을 보내는 시선" data-type="meditation" data-src="synthesized-rain">재생하기 →</button>
+                                    </div>
+                                </div>
+                                <div class="content-card premium-locked">
+                                    <div class="card-image med-3">
+                                        <span class="badge duration">15분</span>
+                                        <span class="badge-premium-tag">👑 Premium</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>업무 집중을 돕는 마인드셋</h4>
+                                        <p>중요한 일정을 앞두고 주의력을 최고조로 끌어올리는 주파수 명상.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="업무 집중을 돕는 마인드셋" data-type="meditation" data-src="synthesized-bell">잠금 해제 & 듣기 →</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SLEEP STORIES TAB -->
+                        <div class="tab-pane" id="tab-sleep">
+                            <div class="content-cards-grid">
+                                <div class="content-card">
+                                    <div class="card-image sleep-1">
+                                        <span class="badge duration">25분</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>제주 비자림의 푸른 밤</h4>
+                                        <p>비 내린 다음 날 제주 비자림의 시원한 흙내음과 바람 소리를 품은 잠자리 이야기.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="제주 비자림의 푸른 밤" data-type="sleep" data-src="synthesized-rain">재생하기 →</button>
+                                    </div>
+                                </div>
+                                <div class="content-card premium-locked">
+                                    <div class="card-image sleep-2">
+                                        <span class="badge duration">40분</span>
+                                        <span class="badge-premium-tag">👑 Premium</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>은하수를 건너는 야간열차</h4>
+                                        <p>차분한 차륜음과 함께 우주 너머 미지의 세계로 날아가는 아늑한 상상 스토리.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="은하수를 건너는 야간열차" data-type="sleep" data-src="synthesized-waves">잠금 해제 & 듣기 →</button>
+                                    </div>
+                                </div>
+                                <div class="content-card premium-locked">
+                                    <div class="card-image sleep-3">
+                                        <span class="badge duration">35분</span>
+                                        <span class="badge-premium-tag">👑 Premium</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>알프스 눈 덮인 통나무집</h4>
+                                        <p>따뜻한 모닥불과 찻주전자 끓는 소리가 가득한 겨울 산속 편안한 쉼표.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="알프스 눈 덮인 통나무집" data-type="sleep" data-src="synthesized-rain">잠금 해제 & 듣기 →</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOUND MIXER TAB -->
+                        <div class="tab-pane" id="tab-sounds">
+                            <div class="mixer-intro">
+                                <p>각 자연 음향의 볼륨 슬라이더를 활성화하고 조절하여 나만의 시네마틱 힐링 사운드스케이프를 만드세요.</p>
+                            </div>
+                            <div class="sound-mixer-panel">
+                                <div class="mixer-row">
+                                    <div class="mixer-info">
+                                        <span class="mixer-icon">🌊</span>
+                                        <div class="mixer-desc">
+                                            <h5>바닷가 파도 소리</h5>
+                                            <p>마음의 찌꺼기를 쓸어가 주는 깊고 청량한 파도</p>
+                                        </div>
+                                    </div>
+                                    <div class="mixer-control">
+                                        <input type="range" min="0" max="100" value="0" class="mixer-slider" id="slider-wave" data-sound="wave">
+                                        <span class="slider-val">OFF</span>
+                                    </div>
+                                </div>
+                                <div class="mixer-row">
+                                    <div class="mixer-info">
+                                        <span class="mixer-icon">🌧️</span>
+                                        <div class="mixer-desc">
+                                            <h5>아늑한 숲의 빗소리</h5>
+                                            <p>잎사귀 위에 떨어지는 정겨운 빗소리</p>
+                                        </div>
+                                    </div>
+                                    <div class="mixer-control">
+                                        <input type="range" min="0" max="100" value="0" class="mixer-slider" id="slider-rain" data-sound="rain">
+                                        <span class="slider-val">OFF</span>
+                                    </div>
+                                </div>
+                                <div class="mixer-row">
+                                    <div class="mixer-info">
+                                        <span class="mixer-icon">🔔</span>
+                                        <div class="mixer-desc">
+                                            <h5>티베트 명상 싱잉볼</h5>
+                                            <p>머릿속 잡념을 깨워주고 진동을 남겨주는 명상의 종소리</p>
+                                        </div>
+                                    </div>
+                                    <div class="mixer-control">
+                                        <input type="range" min="0" max="100" value="0" class="mixer-slider" id="slider-bowl" data-sound="bowl">
+                                        <span class="slider-val">OFF</span>
+                                    </div>
+                                </div>
+                                <div class="mixer-row premium-locked">
+                                    <div class="mixer-info">
+                                        <span class="mixer-icon">🔥</span>
+                                        <div class="mixer-desc">
+                                            <h5>타닥타닥 모닥불 (Premium)</h5>
+                                            <p>가장 아늑한 공간을 만들어 주는 장작 타는 소리</p>
+                                        </div>
+                                    </div>
+                                    <div class="mixer-control">
+                                        <input type="range" min="0" max="100" value="0" class="mixer-slider" id="slider-fire" data-sound="fire" disabled>
+                                        <span class="slider-val">👑 LOCKED</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mixer-actions">
+                                <button class="btn btn-secondary" id="mixer-reset-btn">모두 끄기</button>
+                                <button class="btn btn-primary" id="mixer-save-btn">믹서 활성화</button>
+                            </div>
+                        </div>
+
+                        <!-- DAILY MOVE TAB -->
+                        <div class="tab-pane" id="tab-move">
+                            <div class="content-cards-grid">
+                                <div class="content-card">
+                                    <div class="card-image move-1">
+                                        <span class="badge duration">8분</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>목과 어깨 릴렉싱 스트레칭</h4>
+                                        <p>종일 모니터 앞에 굳어있던 상체의 굳은 긴장감을 부드럽게 해소합니다.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="목과 어깨 릴렉싱" data-type="move" data-src="synthesized-bell">시작하기 →</button>
+                                    </div>
+                                </div>
+                                <div class="content-card premium-locked">
+                                    <div class="card-image move-2">
+                                        <span class="badge duration">15분</span>
+                                        <span class="badge-premium-tag">👑 Premium</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>전신 숙면 이완 요가</h4>
+                                        <p>잠자리에 들기 전 혈액 순환을 돕고 긴장을 풀기 위한 매트리스 동작 코스.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="전신 숙면 이완 요가" data-type="move" data-src="synthesized-rain">잠금 해제 & 시작 →</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- YOUTUBE THERAPY TAB -->
+                        <div class="tab-pane" id="tab-youtube">
+                            <div class="youtube-tab-header-card">
+                                <h3>프리미엄 비디오 테라피 관 🎬</h3>
+                                <p>서버에 보관 중인 고화질 오리지널 수면 영상(Sleep Calm, Sleep Deep, Sleep Reset)을 앱 내에서 무압축으로 즉시 재생합니다. 우측의 자연 소리(ASMR) 믹서와 최적으로 결합하여 나만의 수면 테라피를 경험해 보세요.</p>
+                            </div>
+                            
+                            <!-- Video Settings (Language Only) -->
+                            <div class="video-settings-panel" style="display: flex; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; flex-wrap: wrap;">
+                                <div class="setting-group" style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1; min-width: 240px;">
+                                    <span class="setting-label" style="font-size: 0.75rem; font-weight: 700; color: #00b4d8; letter-spacing: 0.5px; text-transform: uppercase;">🌐 콘텐츠 언어 설정 (Content Language)</span>
+                                    <div class="setting-toggle-buttons" id="video-lang-toggle" style="display: flex; gap: 0.4rem;">
+                                        <button class="btn setting-toggle-btn active" data-lang="ko" style="padding: 0.5rem; font-size: 0.8rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.3rem; flex: 1; font-weight: 600;">
+                                            <span>🇰🇷 한국어 버전</span>
+                                        </button>
+                                        <button class="btn setting-toggle-btn" data-lang="en" style="padding: 0.5rem; font-size: 0.8rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #8f94b5; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.3rem; flex: 1; font-weight: 600;">
+                                            <span>🇺🇸 English Version</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            
+                            <!-- YouTube Control Filter -->
+                            <div class="youtube-filters-panel">
+                                <div class="filter-group">
+                                    <span class="filter-label">테마 분류</span>
+                                    <div class="filter-buttons" id="yt-filter-type">
+                                        <button class="filter-btn active" data-type="all">전체</button>
+                                        <button class="filter-btn" data-type="Calm">Sleep Calm (입면)</button>
+                                        <button class="filter-btn" data-type="Deep">Sleep Deep (숙면)</button>
+                                        <button class="filter-btn" data-type="Reset">Sleep Reset (리듬)</button>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <span class="filter-label">재생 시간</span>
+                                    <div class="filter-buttons" id="yt-filter-duration">
+                                        <button class="filter-btn active" data-duration="all">전체</button>
+                                        <button class="filter-btn" data-duration="3">3분 (체험)</button>
+                                        <button class="filter-btn" data-duration="30">30분</button>
+                                        <button class="filter-btn" data-duration="60">60분</button>
+                                        <button class="filter-btn" data-duration="180">180분</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- YouTube Cards Grid -->
+                            <div class="content-cards-grid" id="youtube-videos-grid">
+                                <!-- JS에서 데이터 세트를 바탕으로 동적으로 카드를 렌더링합니다. -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Interactive Widgets Column -->
+                <aside class="dash-sidebar-col">
+                    <!-- Daily Mood Logger Card -->
+                    <div class="sidebar-card widget-mood">
+                        <h4>오늘의 기분 기록</h4>
+                        <p class="widget-subtitle">현재 감정을 터치하여 마음의 파도를 체크해 보세요.</p>
+                        <div class="mood-selector">
+                            <button class="mood-btn" data-mood="calm" title="평온함">
+                                <span class="mood-emoji">😌</span>
+                                <span class="mood-name">평온</span>
+                            </button>
+                            <button class="mood-btn" data-mood="happy" title="행복함">
+                                <span class="mood-emoji">✨</span>
+                                <span class="mood-name">기쁨</span>
+                            </button>
+                            <button class="mood-btn" data-mood="anxious" title="불안함">
+                                <span class="mood-emoji">😰</span>
+                                <span class="mood-name">불안</span>
+                            </button>
+                            <button class="mood-btn" data-mood="tired" title="피곤함">
+                                <span class="mood-emoji">😴</span>
+                                <span class="mood-name">피로</span>
+                            </button>
+                            <button class="mood-btn" data-mood="focused" title="집중">
+                                <span class="mood-emoji">🎯</span>
+                                <span class="mood-name">집중</span>
+                            </button>
+                        </div>
+                        <div id="mood-logged-msg" class="hidden-message">감정이 기록되었습니다. 대시보드 그래프에 반영됩니다.</div>
+                        <div class="mood-history-wrapper">
+                            <h5>최근 기분 일지</h5>
+                            <ul class="mood-history-list" id="mood-history-list">
+                                <li class="empty-state">아직 기록된 기분이 없습니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Mini Breathe Widget Preview -->
+                    <div class="sidebar-card widget-breathe">
+                        <h4>간이 호흡 타이머</h4>
+                        <div class="mini-breathe-container">
+                            <div class="mini-bubble" id="mini-bubble-element">
+                                <span class="bubble-text" id="mini-bubble-text">준비</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm btn-block" id="mini-breathe-action-btn">호흡 가이드 시작</button>
+                    </div>
+
+                    <!-- Upgrade Premium CTA Card -->
+                    <div class="sidebar-card widget-upgrade" id="premium-sidebar-ad">
+                        <div class="upgrade-gradient-fill"></div>
+                        <div class="upgrade-content">
+                            <span class="upgrade-crown">👑</span>
+                            <h4>K-WaveCare Premium</h4>
+                            <p>모든 명상 코스, 오프라인 믹서, 500개 이상의 잠자리 스토리를 모두 무제한으로 감상하세요.</p>
+                            <button class="btn btn-light btn-block" id="sidebar-upgrade-btn">프리미엄 구독하기</button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SECTION 2.5: SLEEP DIAGNOSIS (자가 점검) -->
+        <section id="sec-diagnose" class="view-section">
+            <div class="diagnosis-container">
+                <div class="diagnosis-header">
+                    <span class="pill-info">개인정보 보호 • 3분 소요</span>
+                    <h2>3분 수면 건강 자가 점검</h2>
+                    <p>최근 2~4주 동안 겪은 수면 상태를 체크해 보세요. 나의 수면 장애 패턴을 파악하고 최적화된 7일 챌린지를 생성해 드립니다.</p>
+                </div>
+
+                <div class="diagnosis-disclaimer">
+                    <strong>⚠️ 안내:</strong> 본 자가점검은 일반적인 수면 웰니스 정보용입니다. 의학적 진단 및 치료를 대체할 수 없습니다.
+                </div>
+
+                <!-- 설문지 영역 -->
+                <form class="diagnosis-questions-card" id="diag-form">
+                    <!-- JavaScript에서 동적으로 질문 카드를 채워 넣습니다. -->
+                </form>
+
+                <!-- 자가 점검 결과 카드 -->
+                <div class="diagnosis-result-card hidden" id="diagnosis-result-card">
+                    <div class="result-badge">점검 분석 완료</div>
+                    <h3 id="diagnosis-result-title">체크 분석 중...</h3>
+                    <p class="result-score-text">총 <span id="diagnosis-check-count">0</span>개 항목이 체크되었습니다.</p>
+                    <div class="result-desc-box" id="diagnosis-result-desc">
+                        <!-- 수면 유형 설명 -->
+                    </div>
+
+                    <div class="recommended-routine-preview">
+                        <h4>🎁 추천 7일 루틴 & 가이드</h4>
+                        <p id="diagnosis-recommended-routine-text">당신에게 필요한 수면 루틴 프로그램입니다.</p>
+                        <div class="btn-row">
+                            <button class="btn btn-primary" id="activate-challenge-btn">추천 7일 챌린지 즉시 시작하기</button>
+                            <button class="btn btn-secondary" onclick="window.print()">점검 결과 인쇄하기</button>
+                            <button class="btn btn-secondary" id="diagnose-reset-btn">처음부터 다시 점검</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2.8: 7-DAY CHALLENGE (7일 챌린지) -->
+        <section id="sec-challenge" class="view-section">
+            <div class="challenge-container">
+                <div class="challenge-header">
+                    <span class="challenge-badge-title" id="challenge-type-badge">7-DAY ROUTINE</span>
+                    <h2 id="challenge-main-title">7일 수면 웰니스 챌린지</h2>
+                    <p id="challenge-main-desc">자가 점검을 통해 나만의 수면 루틴을 활성화해보세요.</p>
+                </div>
+
+                <div class="challenge-content-layout">
+                    <!-- Left Column: Day cards timeline -->
+                    <div class="challenge-timeline-panel" id="challenge-days-container">
+                        <!-- JavaScript에서 선택한 유형(Calm, Deep, Reset)에 맞추어 동적으로 7일치를 생성합니다. -->
+                    </div>
+
+                    <!-- Right Column: Goal/Analytics summary card -->
+                    <div class="challenge-summary-panel">
+                        <div class="summary-card stat-tracking-widget">
+                            <h4>챌린지 달성 현황</h4>
+                            <div class="progress-ring-wrapper">
+                                <div class="progress-bar-bg-line">
+                                    <div class="progress-bar-fill-line" id="challenge-progress-bar" style="width: 0%;"></div>
+                                </div>
+                                <span class="progress-text-label" id="challenge-progress-text">미작성 (0/7 완료)</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-card print-box">
+                            <h4>오프라인 워크북 제공</h4>
+                            <p>스마트폰 화면을 멀리하는 아날로그 습관이 숙면을 돕습니다. 챌린지 전체 일정을 인쇄하여 침대 머리맡에 두고 활용해 보세요.</p>
+                            <button class="btn btn-secondary btn-block" onclick="window.print()">📥 7일 챌린지 전체 일정 인쇄</button>
+                        </div>
+
+                        <div class="summary-card challenge-instructions">
+                            <h4>💡 루틴 실천 방법</h4>
+                            <ul>
+                                <li>매일 밤 잠들기 30분 전에 챌린지에 접속합니다.</li>
+                                <li>해당 일차의 **오늘의 루틴** 내용을 소리 내서 읽고 오디오를 재생합니다.</li>
+                                <li>루틴 완료 후 **오늘의 체크** 항목들을 확인하고 체크박스에 체크합니다.</li>
+                                <li>체크 완료 시 수면 점수가 적립되며 웰니스 스트릭이 올라갑니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: BREATHE DETAIL PAGE -->
+        <section id="sec-breathe" class="view-section">
+            <div class="breathe-page-container">
+                <div class="breathe-header">
+                    <h2>맞춤 호흡 트레이닝</h2>
+                    <p>긴장된 자율신경계를 조절하여 1분 안에 마음의 주파수를 가라앉히는 호흡 코스입니다.</p>
+                </div>
+                <div class="breathe-layout">
+                    <!-- Config Side Panel -->
+                    <div class="breathe-config-panel">
+                        <h4>호흡 기법 선택</h4>
+                        <div class="breathe-presets">
+                            <button class="preset-btn active" data-preset="box" data-inhale="4" data-hold="4" data-exhale="4" data-rest="4">
+                                <h5>상자 호흡 (Box Breathing)</h5>
+                                <p>정신적 집중 및 긴급 불안 통제 (4초 호흡 - 4초 정지 - 4초 뱉기 - 4초 정지)</p>
+                            </button>
+                            <button class="preset-btn" data-preset="relax" data-inhale="4" data-hold="7" data-exhale="8" data-rest="0">
+                                <h5>4-7-8 이완 호흡 (Relaxation)</h5>
+                                <p>수면 유도 및 깊은 이완 상태 돌입 (4초 호흡 - 7초 정지 - 8초 뱉기)</p>
+                            </button>
+                            <button class="preset-btn" data-preset="equal" data-inhale="5" data-hold="0" data-exhale="5" data-rest="0">
+                                <h5>동등 호흡 (Equal Breathing)</h5>
+                                <p>스트레스 즉시 해소 및 평온 회복 (5초 호흡 - 5초 뱉기)</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Bubble Area -->
+                    <div class="breathe-main-panel">
+                        <div class="main-bubble-container">
+                            <div class="breathe-outer-glow"></div>
+                            <div class="main-breathe-bubble" id="breathe-bubble">
+                                <span class="breathe-status" id="breathe-status-text">준비</span>
+                                <span class="breathe-timer" id="breathe-timer-text">4</span>
+                            </div>
+                        </div>
+                        <div class="breathe-controls">
+                            <button class="btn btn-primary btn-lg" id="breathe-start-btn">가이드 시작</button>
+                            <button class="btn btn-secondary btn-lg hidden" id="breathe-stop-btn">일시 정지</button>
+                        </div>
+                        <p class="breathe-tip" id="breathe-tip-text">시작 버튼을 누르면 부드러운 가이드가 시작됩니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PRICING (MEMBERSHIP) -->
+        <section id="sec-pricing" class="view-section">
+            <div class="pricing-container">
+                <div class="pricing-header">
+                    <span class="pricing-badge">K-WAVECARE PREMIUM</span>
+                    <h2>당신의 평온을 위한 현명한 투자</h2>
+                    <p>스트레스를 비우고 깊은 수면을 되찾는 단 하나의 열쇠. 7일 무료 체험 후 결정하세요.</p>
+                </div>
+
+                <div class="pricing-cards">
+                    <!-- Plan 1 -->
+                    <div class="pricing-card">
+                        <div class="plan-header">
+                            <h3>월간 베이직</h3>
+                            <span class="plan-price">9,900원<span class="period">/월</span></span>
+                            <p class="plan-desc">가볍게 시작하여 마음 챙김 습관을 만들고 싶으신 분</p>
+                        </div>
+                        <div class="plan-divider"></div>
+                        <ul class="plan-features">
+                            <li>✨ 핵심 명상 가이드 100+개</li>
+                            <li>🌧️ 기본 자연 음향 사운드</li>
+                            <li>📊 데일리 기분 트래커 기록</li>
+                            <li>❌ 중간 광고 노출 없음</li>
+                        </ul>
+                        <button class="btn btn-secondary btn-block signup-plan-btn" data-plan="월간 베이직" data-price="9900">7일 무료 체험 시작</button>
+                    </div>
+
+                    <!-- Plan 2 (Popular) -->
+                    <div class="pricing-card popular">
+                        <div class="popular-tag">가장 많은 선택</div>
+                        <div class="plan-header">
+                            <h3>연간 프리미엄</h3>
+                            <span class="plan-price">59,000원<span class="period">/년</span></span>
+                            <span class="plan-discount-badge">50% 할인 (월 4,900원 상당)</span>
+                            <p class="plan-desc">꾸준한 스트레스 관리와 최적의 수면 질 개선을 원하시는 분</p>
+                        </div>
+                        <div class="plan-divider"></div>
+                        <ul class="plan-features">
+                            <li>👑 모든 수면 스토리 무제한 잠금 해제</li>
+                            <li>🎛️ 오프라인 믹서 및 전체 자연 음향 믹싱</li>
+                            <li>🧘 모든 저명 강사 마스터클래스 이용</li>
+                            <li>💤 매주 업데이트되는 신규 수면 콘텐츠</li>
+                            <li>🎯 1:1 마음 리포트 월간 분석 리포트</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block signup-plan-btn" data-plan="연간 프리미엄" data-price="59000">7일 무료 체험 후 구독</button>
+                    </div>
+
+                    <!-- Plan 3 -->
+                    <div class="pricing-card">
+                        <div class="plan-header">
+                            <h3>평생 소장 소울 멤버십</h3>
+                            <span class="plan-price">199,000원<span class="period">/1회</span></span>
+                            <p class="plan-desc">평생 동안 추가 과금 없이 마음 웰니스 서비스를 소장하고 싶으신 분</p>
+                        </div>
+                        <div class="plan-divider"></div>
+                        <ul class="plan-features">
+                            <li>♾️ 영구히 모든 프리미엄 기능 무료 이용</li>
+                            <li>🆕 향후 출시될 모든 신기능 즉시 적용</li>
+                            <li>🧸 평생 멤버 전용 프라이빗 오디오 제공</li>
+                            <li>🛡️ 평생 VIP 고객 센터 우선 지원 서비스</li>
+                        </ul>
+                        <button class="btn btn-secondary btn-block signup-plan-btn" data-plan="평생 소장 소울 멤버십" data-price="199000">평생 멤버 가입하기</button>
+                    </div>
+                </div>
+
+                <div class="pricing-faq">
+                    <h3>자주 묻는 질문</h3>
+                    <div class="faq-grid">
+                        <div class="faq-item">
+                            <h4>Q. 무료 체험 기간이 끝나기 전에 비용이 청구되나요?</h4>
+                            <p>아닙니다. 7일의 무료 체험 기간 중에는 어떠한 결제도 일어나지 않으며, 결제 전 알림 문자를 통해 원치 않으시면 언제든지 원클릭으로 구독을 취소할 수 있습니다.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Q. 구독 취소는 어떻게 하나요?</h4>
+                            <p>앱 내 멤버십 관리 페이지에서 언제든 어떤 위약금도 없이 즉시 구독을 해지하실 수 있으며, 이미 결제된 잔여 일수 분만큼 정상적으로 이용이 지속됩니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER & MARKETING TOOLKIT -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-branding">
+                <div class="footer-logo">
+                    <svg width="32" height="32" viewBox="0 0 100 100" class="logo-svg">
+                        <defs>
+                            <linearGradient id="footer-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#14b8a6"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="url(#footer-logo-grad)" stroke-width="8"/>
+                        <path d="M 25,50 Q 37.5,35 50,50 T 75,50" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round"/>
+                        <text x="50" y="55" font-family="'Inter', sans-serif" font-weight="900" font-size="12" fill="#e2e8f0" text-anchor="middle" dominant-baseline="central" letter-spacing="-0.9" paint-order="stroke fill" stroke="#0f172a" stroke-width="2" stroke-linejoin="round">K-WaveCare</text>
+                    </svg>
+                    <span>K-WaveCare</span>
+                </div>
+                <p>Wave of Care, Path of Recovery. 마인드 웰니스 솔루션</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>서비스</h5>
+                    <a href="#" class="f-link" onclick="document.querySelector('[data-section=home]').click(); return false;">홈</a>
+                    <a href="#" class="f-link" onclick="document.querySelector('[data-section=dashboard]').click(); return false;">대시보드</a>
+                    <a href="#" class="f-link" onclick="document.querySelector('[data-section=diagnose]').click(); return false;">수면 자가 점검</a>
+                    <a href="#" class="f-link" onclick="document.querySelector('[data-section=challenge]').click(); return false;">7일 챌린지</a>
+                </div>
+                <div class="footer-col">
+                    <h5>파트너십</h5>
+                    <button class="btn-text-link" id="kakaotalk-share-btn" style="color: #fae100; font-weight: bold; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.3rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fae100" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 3C6.477 3 2 6.582 2 11c0 2.617 1.483 4.945 3.774 6.368-.178.647-.643 2.478-.667 2.585-.03.13.045.26.17.26.04 0 .08-.01.12-.032 1.343-.883 3.018-2.025 3.49-2.355C9.88 17.925 10.92 18 12 18c5.523 0 10-3.582 10-8s-4.477-8-10-8z"/>
+                        </svg>
+                        카카오톡으로 공유하기
+                    </button>
+                    <button class="btn-text-link" id="youtube-toolkit-btn">📢 유튜브 크리에이터 홍보 툴킷</button>
+                    <a href="mailto:emotionbraindivine@gmail.com" class="f-link">비즈니스 제휴 문의</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-disclaimer">
+            <p>© 2026 K-WaveCare. All rights reserved. | 문의: 010-3039-3252 / sandulsori@naver.com</p>
+            <p class="medical-warning">본 서비스는 일반 건강 정보 및 웰니스 관리용 콘텐츠이며, 의학적 진단이나 치료를 대신하지 않습니다.</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING FOOTER PLAYER -->
+    <div class="floating-player-bar hidden" id="global-player">
+        <div class="player-container">
+            <div class="player-now-playing">
+                <span class="player-icon" id="player-indicator-icon">🧘‍♂️</span>
+                <div class="player-track-info">
+                    <h5 id="player-title">오늘의 파도: 내면에 뿌리내리기</h5>
+                    <span id="player-type">명상 가이드 • 10분</span>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button class="player-btn" id="player-btn-prev" title="이전">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6L18 18V6z"/></svg>
+                </button>
+                <button class="player-btn play-pause-main" id="player-btn-play" title="재생">
+                    <!-- Play Icon -->
+                    <svg class="play-svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <!-- Pause Icon (hidden by default) -->
+                    <svg class="pause-svg hidden" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <button class="player-btn" id="player-btn-next" title="다음">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+            </div>
+            <div class="player-progress-area">
+                <span class="time-elapsed" id="player-time-current">00:00</span>
+                <div class="progress-bar-container" id="player-progress-bg">
+                    <div class="progress-bar-fill" id="player-progress-fill"></div>
+                </div>
+                <span class="time-total" id="player-time-total">10:00</span>
+            </div>
+            <div class="player-extra">
+                <div class="volume-container">
+                    <span>🔊</span>
+                    <input type="range" min="0" max="100" value="70" class="vol-slider" id="player-volume">
+                </div>
+                <button class="btn btn-sm btn-secondary" id="player-btn-close">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBSCRIPTION MOCK PAYMENT DIALOG -->
+    <div class="modal-overlay hidden" id="payment-modal">
+        <div class="modal-dialog">
+            <button class="modal-close" id="payment-modal-close">&times;</button>
+            <div class="payment-modal-content">
+                <div class="payment-modal-header">
+                    <span class="brand-sub">K-WAVECARE PREMIUM</span>
+                    <h3>안전 결제 시뮬레이션</h3>
+                    <p class="plan-selected-summary">선택한 구독 상품: <strong id="modal-plan-name">연간 프리미엄</strong> (<span id="modal-plan-price">59,000</span>원)</p>
+                </div>
+
+                <!-- 티어 요금 선택 카드 통합 (쉬운 접근 및 전환 유도) -->
+                <div class="modal-plan-selector">
+                    <h4>원하시는 요금제 플랜을 선택해 주세요</h4>
+                    <div class="modal-plans-grid">
+                        <div class="modal-plan-card" data-plan="7일 집중 루틴 전용 패스" data-price="19900" id="modal-plan-routine">
+                            <span class="m-plan-title">7일 루틴 전용 패스</span>
+                            <span class="m-plan-price">19,900원</span>
+                            <span class="m-plan-desc">점검된 수면 챌린지 평생 소장</span>
+                        </div>
+                        <div class="modal-plan-card active" data-plan="연간 프리미엄" data-price="59000" id="modal-plan-annual">
+                            <span class="m-plan-tag">인기 🔥</span>
+                            <span class="m-plan-title">연간 프리미엄 멤버십</span>
+                            <span class="m-plan-price">59,000원</span>
+                            <span class="m-plan-desc">전체 오디오 & 챌린지 1년 이용</span>
+                        </div>
+                        <div class="modal-plan-card" data-plan="월간 베이직" data-price="9900" id="modal-plan-monthly">
+                            <span class="m-plan-title">월간 베이직 구독</span>
+                            <span class="m-plan-price">9,900원/월</span>
+                            <span class="m-plan-desc">매월 합리적인 금액으로 웰니스 관리</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-methods">
+                    <h4>결제 수단 선택</h4>
+                    <div class="methods-grid">
+                        <button class="pay-method-btn active" data-method="toss">
+                            <span class="pay-logo toss">Toss</span> pay
+                        </button>
+                        <button class="pay-method-btn" data-method="kakao">
+                            <span class="pay-logo kakao">카카오페이</span>
+                        </button>
+                        <button class="pay-method-btn" data-method="card">
+                            신용/체크카드
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toss / Kakao Simple Pay Flow -->
+                <div class="pay-form-wrapper" id="simple-pay-form">
+                    <p class="form-tip">간편 결제가 활성화되었습니다. 아래 버튼을 눌러 모의 결제를 진행하세요.</p>
+                    <div class="simulated-payment-screen">
+                        <div class="sim-screen-title">간편 결제 승인 요청</div>
+                        <div class="sim-price-info">
+                            <span>결제 금액</span>
+                            <strong id="sim-modal-price">59,000원</strong>
+                        </div>
+                        <div class="sim-user-phone">
+                            <label for="user-phone">휴대폰 번호 입력</label>
+                            <input type="tel" id="user-phone" value="010-1234-5678" placeholder="010-0000-0000">
+                        </div>
+                        <p class="sim-warning-msg">⚠️ 본 페이지는 모의 결제 시뮬레이터입니다. 실제 비용은 청구되지 않습니다.</p>
+                    </div>
+                </div>
+
+                <!-- Credit Card Flow -->
+                <div class="pay-form-wrapper hidden" id="card-pay-form">
+                    <div class="card-form-grid">
+                        <div class="form-group">
+                            <label for="card-num">카드 번호</label>
+                            <input type="text" id="card-num" placeholder="1234-5678-1234-5678" value="4579-2244-1239-0044">
+                        </div>
+                        <div class="form-row-half">
+                            <div class="form-group">
+                                <label for="card-expiry">유효 기간 (MM/YY)</label>
+                                <input type="text" id="card-expiry" placeholder="MM/YY" value="12/29">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvc">CVC</label>
+                                <input type="password" id="card-cvc" placeholder="***" value="123">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-modal-footer">
+                    <button class="btn btn-secondary" id="payment-cancel-btn">결제 취소</button>
+                    <button class="btn btn-primary" id="payment-submit-btn">안전결제 승인하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YOUTUBE VIDEO PLAYER MODAL -->
+    <div class="modal-overlay hidden" id="video-player-modal">
+        <div class="modal-dialog video-dialog">
+            <button class="modal-close" id="video-modal-close">&times;</button>
+            <div class="video-modal-content">
+                <div class="video-modal-header">
+                    <span class="brand-sub" id="video-modal-category">Sleep Calm</span>
+                    <h3 id="video-modal-title">수면 영상 재생</h3>
+                </div>
+                <div class="video-iframe-container">
+                    <!-- Local HTML5 Video Player -->
+                    <video id="video-local" controls autoplay style="width: 100%; height: 100%; border-radius: 12px; display: none; object-fit: contain; background: #000;" controlsList="nodownload"></video>
+                </div>
+                <div class="video-modal-footer">
+                    <button class="btn btn-secondary" id="video-btn-stop" style="width: 100%; padding: 0.8rem; font-size: 1rem; font-weight: 700; background: rgba(255, 112, 166, 0.15); border: 1px solid rgba(255, 112, 166, 0.4); color: #ff70a6; border-radius: 30px; cursor: pointer; transition: all 0.3s ease; margin-bottom: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                        🛑 영상 재생 종료 및 화면 닫기 (Stop)
+                    </button>
+                    <p class="video-session-msg" style="margin-top: 0.5rem; font-size: 0.8rem; color: #8f94b5; line-height: 1.4; text-align: center;">🔊 영상 시청 전 대시보드의 'ASMR 사운드 믹서' 탭에서 나만의 자연소리를 미리 설정해 두면, 영상과 함께 감상하실 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YOUTUBE MARKETING TOOLKIT MODAL -->
+    <div class="modal-overlay hidden" id="youtube-modal">
+        <div class="modal-dialog marketing-dialog">
+            <button class="modal-close" id="youtube-modal-close">&times;</button>
+            <div class="payment-modal-content">
+                <div class="payment-modal-header">
+                    <span class="brand-sub">K-WAVECARE MARKETING</span>
+                    <h3>유튜브 크리에이터 홍보 문구</h3>
+                    <p>내 유튜브 채널의 영상 설명란이나 고정 댓글에 복사하여 붙여넣을 수 있는 원클릭 마케팅 카피 툴킷입니다. 트래픽과 수익을 극대화하세요!</p>
+                </div>
+                
+                <div class="toolkit-sections">
+                    <div class="toolkit-card">
+                        <div class="toolkit-title-row">
+                            <h4>📋 유튜브 영상 설명란 카피</h4>
+                            <button class="btn btn-secondary btn-sm copy-toolkit-btn" data-target="yt-desc-text">원클릭 복사</button>
+                        </div>
+                        <pre class="copy-text-area" id="yt-desc-text">잠이 잘 오지 않거나, 자다가 자주 깨거나, 아침에 개운하지 않으신가요?
+먼저 아래 K-WaveCare 수면 건강 자가점검에서 현재 나의 수면 상태를 확인해보세요.
+
+📌 [K-WaveCare 3분 수면 건강 자가점검]
+👉 https://sleep.k-wavecare.com
+
+자가점검 후에는 나의 수면 유형에 맞는 Sleep Calm, Sleep Deep, Sleep Reset 맞춤 프로그램과 7일 챌린지도 시작해 보실 수 있습니다.</pre>
+                    </div>
+
+                    <div class="toolkit-card">
+                        <div class="toolkit-title-row">
+                            <h4>📌 유튜브 고정 댓글 카피</h4>
+                            <button class="btn btn-secondary btn-sm copy-toolkit-btn" data-target="yt-comment-text">원클릭 복사</button>
+                        </div>
+                        <pre class="copy-text-area" id="yt-comment-text">최근 잠이 잘 안 오거나 자주 깨신다면, 먼저 K-WaveCare 수면 자가점검을 해보세요. 
+👉 https://sleep.k-wavecare.com
+
+자가점검 후에는 내 유형에 맞는 수면 웰니스 프로그램 및 7일 이완 가이드도 즉시 확인하실 수 있습니다.</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- 회원가입 모달 -->
+    <div class="modal-overlay hidden" id="signup-modal">
+        <div class="modal-content" style="max-width: 400px; max-height: 85vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2>회원가입</h2>
+                <button class="btn btn-secondary" id="close-signup-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="signup-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label for="signup-name" style="color: #e2e4f0; font-size: 0.9rem;">이름</label>
+                        <input type="text" id="signup-name" required style="padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 1rem;" placeholder="이름을 입력하세요">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label for="signup-age" style="color: #e2e4f0; font-size: 0.9rem;">연령 (세)</label>
+                        <input type="number" id="signup-age" min="1" max="150" required style="padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 1rem;" placeholder="예: 25">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label for="signup-phone" style="color: #e2e4f0; font-size: 0.9rem;">전화번호</label>
+                        <input type="tel" id="signup-phone" required style="padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 1rem;" placeholder="010-0000-0000">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label for="signup-email" style="color: #e2e4f0; font-size: 0.9rem;">이메일</label>
+                        <input type="email" id="signup-email" required style="padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 1rem;" placeholder="example@email.com">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label for="signup-pwd" style="color: #e2e4f0; font-size: 0.9rem;">비밀번호</label>
+                        <input type="password" id="signup-pwd" required style="padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 1rem;" placeholder="비밀번호를 입력하세요">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label for="signup-pwd-confirm" style="color: #e2e4f0; font-size: 0.9rem;">비밀번호 확인</label>
+                        <input type="password" id="signup-pwd-confirm" required style="padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 1rem;" placeholder="비밀번호를 다시 입력하세요">
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">가입하기</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+        <!-- 마이페이지 모달 -->
+    <div class="modal-overlay hidden" id="mypage-modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>마이페이지</h2>
+                <button class="btn btn-secondary" id="close-mypage-modal">✕</button>
+            </div>
+            <div class="modal-body" style="display: flex; flex-direction: column; gap: 1.5rem; color: #e2e4f0;">
+                <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                    <h3 style="margin-bottom: 1rem; color: #fff; font-size: 1.1rem;">내 정보</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>이름:</strong> <span id="mypage-name"></span></p>
+                    <p style="margin-bottom: 0.5rem;"><strong>연령:</strong> <span id="mypage-age"></span>세</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>이메일:</strong> <span id="mypage-email"></span></p>
+                    <p><strong>전화번호:</strong> <span id="mypage-phone"></span></p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-secondary" id="mypage-logout-btn" style="flex: 1;">로그아웃</button>
+                    <button class="btn btn-secondary" id="mypage-delete-btn" style="flex: 1; border-color: #ff6b6b; color: #ff6b6b;">회원 탈퇴</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SYSTEM ALERTS -->
+    <div class="toast-notification hidden" id="toast-message"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+

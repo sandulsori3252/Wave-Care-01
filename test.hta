@@ -1,0 +1,26 @@
+<script>
+window.onerror = function(msg, url, line) {
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var f = fso.CreateTextFile("error_out.txt", true);
+    f.WriteLine("Error: " + msg + " at line " + line);
+    f.Close();
+    window.close();
+};
+try {
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var f = fso.OpenTextFile("C:\\Users\\USER\\Desktop\\Wave Care\\app.js", 1);
+    var code = f.ReadAll();
+    f.Close();
+    eval(code);
+    
+    var fOut = fso.CreateTextFile("error_out.txt", true);
+    fOut.WriteLine("Success");
+    fOut.Close();
+} catch(e) {
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var fOut = fso.CreateTextFile("error_out.txt", true);
+    fOut.WriteLine("Catch Error: " + e.message);
+    fOut.Close();
+}
+window.close();
+</script>
